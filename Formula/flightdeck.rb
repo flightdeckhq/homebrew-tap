@@ -5,21 +5,21 @@
 class Flightdeck < Formula
   desc "Flightdeck: fleet observability and control for AI coding agents, in one binary"
   homepage "https://github.com/flightdeckhq/flightdeck"
-  version "0.9.0"
+  version "0.10.0"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.9.0/flightdeck_darwin_amd64.tar.gz"
-      sha256 "5cfb1af3ccee7567b65695110d6b0d5ecc80579b7553947389a7753bafce9b94"
+      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.10.0/flightdeck_darwin_amd64.tar.gz"
+      sha256 "abffebabc522c118938a1be57ea3c225bae1b4d9a80d5776741a8efed26aa28d"
 
       define_method(:install) do
         bin.install "flightdeck"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.9.0/flightdeck_darwin_arm64.tar.gz"
-      sha256 "a60be7c26dd431cbdf224150b509643855a6a25fb1ce087f4c0a33d0c0ad483a"
+      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.10.0/flightdeck_darwin_arm64.tar.gz"
+      sha256 "5d9980717f6a83fade2c555bad111515acae39c79dfa257802ef03cb8abdaafa"
 
       define_method(:install) do
         bin.install "flightdeck"
@@ -29,15 +29,15 @@ class Flightdeck < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.9.0/flightdeck_linux_amd64.tar.gz"
-      sha256 "0afe1e8a9787be96d63545b8fac508b12b54840b58216045c2c2e2071eaeddde"
+      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.10.0/flightdeck_linux_amd64.tar.gz"
+      sha256 "c54c48677bd7f2b9c3caee31fb116cefa5b8aa0704f8cd8886b0ac59cc65ec6b"
       define_method(:install) do
         bin.install "flightdeck"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.9.0/flightdeck_linux_arm64.tar.gz"
-      sha256 "8fb95127cfcf44bcc4d3e8625511f7699a2806965fd54ad60c905ddae0801db3"
+      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.10.0/flightdeck_linux_arm64.tar.gz"
+      sha256 "bfbd69a0af65c79281833cc10a85e9e2c69354feccb123fc8ead2acaaf1744fd"
       define_method(:install) do
         bin.install "flightdeck"
       end
@@ -48,6 +48,9 @@ class Flightdeck < Formula
     <<~EOS
       Run `flightdeck` and open http://localhost:4000. Nothing else is
       needed: it keeps its data in a SQLite database in ~/.flightdeck.
+
+      To connect Claude Code to it: `flightdeck connect claude-code`.
+      `flightdeck connect` lists the coding agents it can connect.
 
       To keep it running in the background, `brew services start flightdeck`
       (without sudo). The service uses the same ~/.flightdeck, so it shows
