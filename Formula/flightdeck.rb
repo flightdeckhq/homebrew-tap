@@ -5,21 +5,21 @@
 class Flightdeck < Formula
   desc "Flightdeck: fleet observability and control for AI coding agents, in one binary"
   homepage "https://github.com/flightdeckhq/flightdeck"
-  version "0.11.0"
+  version "0.12.0"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.11.0/flightdeck_darwin_amd64.tar.gz"
-      sha256 "73aea94c8128b93719e8ec9fbd0e3fa519ac8ea1961fe23d6bd15392eca6f81e"
+      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.12.0/flightdeck_darwin_amd64.tar.gz"
+      sha256 "58471b27cf492cf6d8dc2f8186b22e2fd79f81fa7d2d8fb796d0e661bc130d99"
 
       define_method(:install) do
         bin.install "flightdeck"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.11.0/flightdeck_darwin_arm64.tar.gz"
-      sha256 "ef23677ee090c0111854a059104a03c17a03ee5a7c5651880a048a849e10ddbd"
+      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.12.0/flightdeck_darwin_arm64.tar.gz"
+      sha256 "5f6b1c403424ba108cbf226f375cf26b56d4c274c57cd92dbac04b869ede0ab8"
 
       define_method(:install) do
         bin.install "flightdeck"
@@ -29,15 +29,15 @@ class Flightdeck < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.11.0/flightdeck_linux_amd64.tar.gz"
-      sha256 "0cf448e7b1f8c7cb74e798877656098b5a7a19aa26b8acd93e36adb4d3a15f24"
+      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.12.0/flightdeck_linux_amd64.tar.gz"
+      sha256 "e45fce8d0cafbba2692f11050d245941ddc40a1cf42dde23eaa23d8ea3c8aa5e"
       define_method(:install) do
         bin.install "flightdeck"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.11.0/flightdeck_linux_arm64.tar.gz"
-      sha256 "42448e0896d4778be3811dec8aebb47a2723e56ade6accba5c70ae0d474dd51d"
+      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.12.0/flightdeck_linux_arm64.tar.gz"
+      sha256 "24d9d84a3c6f943eea2634da62bf4ce3c9bf5fe759a8fe9bc47f37deef9619fc"
       define_method(:install) do
         bin.install "flightdeck"
       end
@@ -58,9 +58,13 @@ class Flightdeck < Formula
       one before starting the other: they share the port and the data dir.
       The service's output, with the token, is in #{var}/log/flightdeck.log.
 
-      To use a Postgres instead, run `flightdeck --database-url postgres://...`
-      (or export FLIGHTDECK_DATABASE_URL) from a terminal; `brew services`
-      passes neither flags nor the environment.
+      `brew services` passes neither flags nor the environment. For a port,
+      a data dir or a Postgres of its own in the background, or to store no
+      content from OpenTelemetry sources (`--otlp-content off`), stop it
+      (`brew services stop flightdeck`) and run
+      `flightdeck service install --no-brew` with those flags; a Postgres URL
+      goes in a file only you can read, `--database-url-file <file>`. In a
+      terminal, `flightdeck --database-url postgres://...` uses one directly.
     EOS
   end
 
