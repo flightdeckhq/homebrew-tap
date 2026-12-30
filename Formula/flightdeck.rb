@@ -5,21 +5,21 @@
 class Flightdeck < Formula
   desc "Flightdeck: fleet observability and control for AI coding agents, in one binary"
   homepage "https://github.com/flightdeckhq/flightdeck"
-  version "0.12.0"
+  version "0.12.1"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.12.0/flightdeck_darwin_amd64.tar.gz"
-      sha256 "58471b27cf492cf6d8dc2f8186b22e2fd79f81fa7d2d8fb796d0e661bc130d99"
+      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.12.1/flightdeck_darwin_amd64.tar.gz"
+      sha256 "fe81bf3a71c2d265797e79f97e5aae06e0792712845ce475d8b8f321a7af34f9"
 
       define_method(:install) do
         bin.install "flightdeck"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.12.0/flightdeck_darwin_arm64.tar.gz"
-      sha256 "5f6b1c403424ba108cbf226f375cf26b56d4c274c57cd92dbac04b869ede0ab8"
+      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.12.1/flightdeck_darwin_arm64.tar.gz"
+      sha256 "ccf4d3b17af9c5dc68cbb2099d793f9e622eb178777890776317d5b1439a09d9"
 
       define_method(:install) do
         bin.install "flightdeck"
@@ -29,15 +29,15 @@ class Flightdeck < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.12.0/flightdeck_linux_amd64.tar.gz"
-      sha256 "e45fce8d0cafbba2692f11050d245941ddc40a1cf42dde23eaa23d8ea3c8aa5e"
+      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.12.1/flightdeck_linux_amd64.tar.gz"
+      sha256 "26545020da5919ee82ff07b4e5f990a426ee95e08fe4596fb6e1b18ff9678949"
       define_method(:install) do
         bin.install "flightdeck"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.12.0/flightdeck_linux_arm64.tar.gz"
-      sha256 "24d9d84a3c6f943eea2634da62bf4ce3c9bf5fe759a8fe9bc47f37deef9619fc"
+      url "https://github.com/flightdeckhq/flightdeck/releases/download/v0.12.1/flightdeck_linux_arm64.tar.gz"
+      sha256 "4d34559051defecf6cafe300216dab932b51b7164dc0162519a2de6b421e5298"
       define_method(:install) do
         bin.install "flightdeck"
       end
